@@ -1,0 +1,81 @@
+/* Everything the guide says. Planet, Moon and meteor text is filled in from
+   live calculations; the sights below are chosen by what is high enough tonight.
+   Wording avoids "left of" / "above" because the sky turns over between hemispheres. */
+window.TOUR = {
+// w: how much it deserves a slot. dim: suffers in moonlight. close: telescope/binocular field in degrees.
+sights: [
+ {id:'orion',w:10,ra:83.8,dec:-1,con:['Ori'],fov:48,title:'Orion',need:'Your eyes',close:[1.6,'See the nebula',83.82,-5.39],
+  text:'Three stars in a short, straight row are the belt. The orange one beyond it is Betelgeuse, a dying giant so wide that it would swallow the orbit of Mars. Blue-white Rigel shines on the opposite side. The faint smudge hanging from the belt is the Orion Nebula, where new stars are forming about 1,350 light-years away.'},
+ {id:'pleiades',w:9,ra:56.75,dec:24.1,con:['Tau'],fov:36,title:'The Pleiades',need:'Your eyes, better with binoculars',close:[3,'Look through binoculars'],
+  text:'A tight little knot of blue stars, often mistaken for the Little Dipper. Most people count six. Binoculars show dozens. They were born together about 100 million years ago, when dinosaurs were alive, and lie about 440 light-years away.'},
+ {id:'m31',w:8,ra:10.68,dec:41.27,con:['And'],fov:42,dim:1,title:'The Andromeda Galaxy',need:'Dark sky or binoculars',close:[5,'Look through binoculars'],
+  text:'This pale oval is the farthest thing most people will ever see with their own eyes. It is a whole galaxy, bigger than ours, and its light left 2.5 million years ago. Look slightly to one side of it: the edge of your vision is better at faint light.'},
+ {id:'sirius',w:8,ra:101.29,dec:-16.7,con:['CMa'],fov:45,title:'Sirius',need:'Your eyes',
+  text:'The brightest star in the night sky, mostly because it is close: 8.6 light-years. When it is low it flashes red, green and blue as air bends its light. To find it any time, follow the line of Orion’s belt.'},
+ {id:'taurus',w:5,ra:68.98,dec:16.5,con:['Tau'],fov:36,title:'Aldebaran and the bull',need:'Your eyes',
+  text:'The orange star is Aldebaran, the eye of Taurus. The V of stars around it is the Hyades, the nearest proper star cluster, about 150 light-years off. Aldebaran only looks like a member. It sits less than halfway there.'},
+ {id:'gemini',w:6,ra:113.5,dec:30,con:['Gem'],fov:40,title:'Castor and Pollux',need:'Your eyes',
+  text:'Two bright stars side by side mark the heads of the twins. Pollux is a golden giant 34 light-years away with a planet of its own. Castor looks like one white star, yet it is six, circling each other in three pairs.'},
+ {id:'capella',w:5,ra:79.17,dec:46,con:['Aur'],fov:45,title:'Capella',need:'Your eyes',
+  text:'The sixth-brightest star in the sky, 43 light-years away and the same yellow as the Sun. Its light really comes from two giant stars orbiting each other every 104 days, too close together to split with a home telescope.'},
+ {id:'perseus',w:5,ra:47.04,dec:47,con:['Per'],fov:45,title:'Perseus and the demon star',need:'Your eyes, better with binoculars',close:[2.5,'See the Double Cluster',34.9,57.1],
+  text:'Algol, the star of Medusa’s head, dims to a third of its brightness for a few hours every 2.87 days as a fainter star crosses in front. Between Perseus and Cassiopeia, binoculars pick out two star clusters side by side.'},
+ {id:'cas',w:6,ra:14,dec:60.5,con:['Cas'],fov:42,title:'Cassiopeia',need:'Your eyes',
+  text:'Five stars in a clear W or M, depending on the hour. When the Big Dipper is low, use this to find north: Cassiopeia sits on the opposite side of the pole star, about as far away.'},
+ {id:'polaris',w:8,ra:165,dec:68,con:['UMa','UMi'],fov:75,title:'The Big Dipper and the North Star',need:'Your eyes',
+  text:'Find the seven stars of the Dipper. The two at the end of its bowl point straight to Polaris, about five times the gap between them. Polaris is not especially bright, but it hardly moves all night. Face it and you face north.'},
+ {id:'pegasus',w:5,ra:3,dec:20,con:['Peg'],fov:52,title:'The Square of Pegasus',need:'Your eyes',
+  text:'Four medium-bright stars around a large, oddly empty patch of sky. Count the stars you can see inside the square: none means a bright city sky, half a dozen or more means a good dark one.'},
+ {id:'fomalhaut',w:4,ra:344.4,dec:-29.6,con:['PsA'],fov:48,title:'Fomalhaut, the lonely star',need:'Your eyes',
+  text:'A single bright star in an empty region. It is 25 light-years away, young, and wrapped in a wide ring of icy dust that telescopes have photographed directly.'},
+ {id:'leo',w:6,ra:156,dec:16,con:['Leo'],fov:48,title:'Leo, the lion',need:'Your eyes',
+  text:'Look for a backward question mark: that is the mane. The bright dot at its foot is Regulus, 79 light-years away, spinning so fast that it bulges at the middle. Leo is one of the few constellations that looks like its name.'},
+ {id:'arcturus',w:7,ra:213.9,dec:21,con:['Boo'],fov:52,title:'Arcturus',need:'Your eyes',
+  text:'The curve of the Big Dipper’s handle leads straight here. Arcturus is an orange giant 37 light-years away, an old star passing through our neighbourhood on its way across the galaxy.'},
+ {id:'spica',w:5,ra:201.3,dec:-9,con:['Vir'],fov:50,title:'Spica',need:'Your eyes',
+  text:'The brightest star in Virgo is really two blue stars, whirling around each other every four days. They are about 250 light-years away and so close together that each pulls the other into an egg shape.'},
+ {id:'triangle',w:8,ra:297,dec:30,con:['Lyr','Cyg','Aql'],fov:68,title:'The Summer Triangle',need:'Your eyes',
+  text:'Three bright stars from three constellations: Vega, Deneb and Altair. Vega and Altair are neighbours, 25 and 17 light-years off. Deneb looks fainter than both, but it is well over a thousand light-years away and one of the most luminous stars you can see.'},
+ {id:'hercules',w:4,ra:250.4,dec:34,con:['Her'],fov:42,dim:1,title:'The Hercules Cluster',need:'Binoculars',close:[1.5,'Look through binoculars',250.42,36.47],
+  text:'On one side of the four-star keystone is a fuzzy dot. It is a ball of several hundred thousand stars, more than 11 billion years old, orbiting outside the disc of our galaxy.'},
+ {id:'scorpius',w:8,ra:250,dec:-30,con:['Sco'],fov:52,title:'Scorpius',need:'Your eyes',
+  text:'A long hook of stars that really does look like a scorpion. The red heart is Antares, a supergiant about 550 light-years away. Its name means “rival of Mars”, because the two are so alike in colour.'},
+ {id:'sagittarius',w:8,ra:272,dec:-28,con:['Sgr'],fov:58,dim:1,title:'The centre of the Milky Way',need:'Dark sky',
+  text:'The bright stars of Sagittarius make a teapot. Beside its spout, behind clouds of dust, lies the centre of our galaxy, 26,000 light-years away, with a black hole of four million Suns. The Milky Way is thickest here.'},
+ {id:'crux',w:10,ra:192,dec:-60.5,con:['Cru','Cen'],fov:46,title:'The Southern Cross',need:'Your eyes',
+  text:'The smallest constellation and the best known in the south. Its long axis points toward the south celestial pole. The two bright stars nearby are the Pointers. One is Alpha Centauri, the nearest star system to the Sun, 4.4 light-years away.'},
+ {id:'canopus',w:6,ra:95.99,dec:-52.7,con:['Car'],fov:50,title:'Canopus',need:'Your eyes',
+  text:'The second-brightest star in the night sky, about 310 light-years away. Unlike Sirius it is not close, just enormously bright. Spacecraft have used it to work out which way they are facing.'},
+ {id:'clouds',w:9,ra:48,dec:-72,con:['Hyi'],fov:52,dim:1,title:'The Magellanic Clouds',need:'Dark sky',
+  text:'Two detached scraps of Milky Way that are not part of it at all. They are small galaxies near our own: the Large Cloud about 160,000 light-years away, the Small Cloud about 200,000. Only southern skies show them well.'},
+ {id:'omega',w:5,ra:201.7,dec:-47.5,con:['Cen'],fov:44,dim:1,title:'Omega Centauri',need:'Your eyes in dark sky, better with binoculars',close:[2.5,'Look through binoculars'],
+  text:'It looks like a slightly fuzzy star. It is about ten million stars, the largest globular cluster in our galaxy, and may be the stripped core of a smaller galaxy that the Milky Way absorbed.'},
+ {id:'achernar',w:4,ra:24.4,dec:-57.2,con:['Eri'],fov:46,title:'Achernar',need:'Your eyes',
+  text:'The end of the river Eridanus, and one of the flattest stars known. It spins so fast that it is much wider across its equator than from pole to pole. It lies about 140 light-years away.'}
+],
+planets: {
+ Mercury:{fov:40,need:'Your eyes and a clear, flat horizon',text:'The innermost planet never strays far from the Sun, so it only shows in twilight. Most people have never knowingly seen it.'},
+ Venus:{fov:45,close:[.035,'Look through a telescope'],need:'Your eyes',text:'Brighter than anything but the Sun and Moon, thanks to its unbroken white clouds. A small telescope shows that it has phases, just as the Moon does.'},
+ Mars:{fov:45,close:[.012,'Look through a telescope'],need:'Your eyes',text:'The colour is rust: iron-rich dust covers the planet. It shines steadily, while stars twinkle, and that is how to tell a planet from a star.'},
+ Jupiter:{fov:45,close:[.32,'Look through a telescope'],need:'Your eyes, and steady binoculars for its moons',text:'The largest planet, wider than eleven Earths in a row. Steady binoculars reveal up to four moons beside it, the ones Galileo saw in 1610. They change places from night to night.'},
+ Saturn:{fov:45,close:[.03,'Look through a telescope'],need:'Your eyes, and a small telescope for the rings',text:'A calm, cream-coloured point that hardly twinkles. Any small telescope will show the rings, which are mostly water ice and only tens of metres thick in many places.'}
+},
+// [name, active from, to, peak (month*100+day), ra, dec, hourly rate in perfect conditions, parent]
+showers: [
+ ['Quadrantids',1228,112,103,230,49,110,'asteroid 2003 EH1'],['Lyrids',414,430,422,271,34,18,'comet Thatcher'],
+ ['Eta Aquariids',419,528,506,338,-1,50,'Halley’s comet'],['Southern Delta Aquariids',712,823,730,340,-16,25,'probably comet Machholz'],
+ ['Perseids',717,824,812,48,58,100,'comet Swift–Tuttle'],['Orionids',1002,1107,1021,95,16,20,'Halley’s comet'],
+ ['Leonids',1106,1130,1117,152,22,10,'comet Tempel–Tuttle'],['Geminids',1204,1220,1214,112,33,150,'asteroid Phaethon'],
+ ['Ursids',1217,1226,1222,217,76,10,'comet Tuttle']],
+// distances in light-years, rounded
+starFacts: {Sirius:8.6,Canopus:310,Arcturus:37,'Rigil Kentaurus':4.4,Toliman:4.4,Vega:25,Capella:43,Rigel:860,Procyon:11.5,Achernar:140,Betelgeuse:550,Hadar:390,Altair:17,Acrux:320,Aldebaran:65,Spica:250,Antares:550,Pollux:34,Fomalhaut:25,Mimosa:280,Regulus:79,Castor:51,Polaris:430,Mizar:83,Alcyone:440,Algol:90},
+moon: {
+ 'New Moon':'The Moon is almost in line with the Sun, so there is nothing to see. That makes this one of the darkest nights of the month.',
+ 'Waxing crescent':'A thin young Moon. Look for the faint glow on its dark side: that is sunlight reflected off Earth, called earthshine.',
+ 'First quarter':'Half lit, and the best time to look with binoculars. Along the line between light and dark, low sunlight throws the craters into sharp relief.',
+ 'Waxing gibbous':'More than half lit and growing. The dark patches are plains of old lava, wide enough to see without any help.',
+ 'Full Moon':'The Sun lights the whole face, so craters lose their shadows and the dark lava plains stand out instead. The bright splash with long rays is Tycho, a young crater.',
+ 'Waning gibbous':'Past full and rising later each night. The dark patches are plains of old lava, wide enough to see without any help.',
+ 'Last quarter':'Half lit, rising around the middle of the night. Binoculars show craters best along the line between light and dark.',
+ 'Waning crescent':'A thin old Moon that rises shortly before the Sun. Its dark side glows faintly with light reflected off Earth.'}
+};
